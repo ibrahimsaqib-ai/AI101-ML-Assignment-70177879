@@ -9,7 +9,7 @@ I used Claude (Anthropic, Claude Opus 5.5) to explain the task, to draft the not
 I used Claude (Anthropic, Claude Opus 5.5) to explain the task, to draft the notebook code (data loading, de-duplication, EDA, feature engineering, pipelines, grid searches, residual and error analysis, feature importance) and to draft the text of the report from my notebook outputs. The following parts were generated or substantially assisted by AI: all notebook code cells and the first draft of all report sections. I verified this content by running the full notebook in Google Colab, checking that every number in the report matches my notebook output, and reviewing it against the course slides and the scikit-learn documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 
 ## A3 — Dry Bean Varieties
-[...]
+I used Claude (Anthropic, Claude Opus 5.5) to explain the task, to draft the notebook code (data loading, de-duplication, EDA, validation-set tuning, class-weight and PCA studies, confusion analysis) and to draft the text of the report from my notebook outputs. The following parts were generated or substantially assisted by AI: all notebook code cells and the first draft of all report sections. I verified this content by running the full notebook in Google Colab, checking that every number in the report matches my notebook output, and reviewing it against the course slides and the scikit-learn documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 
 ## B1 — Fake Job Postings
 [...]
