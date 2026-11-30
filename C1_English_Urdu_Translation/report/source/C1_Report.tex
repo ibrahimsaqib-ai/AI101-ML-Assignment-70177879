@@ -1,0 +1,232 @@
+% AI-101 ML Assignment -- Task C1 report (two-column, 10 pt, A4)
+% *** Compile with XeLaTeX *** (Overleaf: Menu -> Compiler -> XeLaTeX), because the report contains Urdu text.
+% Needs fonts/Amiri-Regular.ttf (SIL Open Font License, see fonts/OFL.txt) and figures/ next to this file.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,top=1.5cm,bottom=1.6cm,left=1.5cm,right=1.5cm,columnsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[bidi=default]{babel}
+\babelprovide[import, main]{english}
+\babelprovide[import]{urdu}
+\babelfont{rm}{TeX Gyre Termes}
+\babelfont[urdu]{rm}[Path=fonts/,Script=Arabic,Scale=0.95]{Amiri-Regular.ttf}
+\newcommand{\ur}[1]{\foreignlanguage{urdu}{#1}}
+
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlist{nosep,leftmargin=*}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+{\Large\bfseries Task C1: English $\rightarrow$ Urdu Neural Machine Translation}\\[4pt]
+Muhammad Ibrahim Saqib \quad $|$ \quad Roll No.\ 70177879 \quad $|$ \quad Section BS-RAI-A\\[2pt]
+{\footnotesize Repository: \url{https://github.com/ibrahimsaqib-ai/AI101-ML-Assignment-70177879} \quad $|$ \quad Instructor: Dr.\ Muhammad Awais, AI Architect}
+\end{center}
+\vspace{2pt}
+}]
+
+\section{Introduction}
+Urdu has more than 230 million speakers but far fewer translation resources than European languages. Translating from English is hard: Urdu is written right-to-left in Perso-Arabic script, uses subject--object--verb order (English is SVO) and has rich morphology. I trained a GRU encoder--decoder with Bahdanau attention from scratch on 80,000 cleaned OPUS-100 pairs and compared it with the pretrained MarianMT model \texttt{opus-mt-en-ur}. \textbf{Main finding:} the pretrained model is far stronger (BLEU 25.66 vs.\ 5.66, chrF 46.34 vs.\ 21.88). My model only translates religious-domain sentences acceptably and starts overfitting after two epochs, because the cleaned training data is dominated by that domain.
+
+\section{Problem Statement}
+Given an English sentence $x=(x_1,\dots,x_n)$, generate its Urdu translation $y=(y_1,\dots,y_m)$ by learning $p(y\mid x)=\prod_t p(y_t\mid y_{<t},x)$. This is \emph{sequence-to-sequence generation} (neural machine translation). Success is measured by corpus BLEU and chrF (sacreBLEU [5]) on the 2,000 official test pairs. The constraints are noisy web-crawled data, different scripts and word order, and a free GPU.
+
+\section{Dataset Used}
+I used the en--ur pair of OPUS-100 [1] (Hugging Face \texttt{Helsinki-NLP/opus-100}): 753,913 training pairs and 2,000 validation and 2,000 test pairs sampled from the OPUS collection (subtitles, Qur'an translations, software and web text). The training data was cleaned in five steps (Table~\ref{tab:clean}), and a random subset of 80,000 clean pairs (seed 42) was kept. The official validation and test sets were not filtered, so all 2,000 test pairs are evaluated.
+
+\begin{table}[h]
+\centering
+\caption{Cleaning of the training data.}
+\label{tab:clean}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step & Removed & Pairs left \\
+\midrule
+Raw training pairs & -- & 753,913 \\
+1. Empty source or target & 0 & 753,913 \\
+2. Duplicate pairs & 29,505 & 724,408 \\
+3. Length ratio $>$ 3 & 4,718 & 719,690 \\
+4. Sentence $>$ 30 words & 287,124 & 432,566 \\
+5. Target without Urdu script & 1,351 & 431,215 \\
+Random training subset (seed 42) & 351,215 & 80,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Example test translations (4 of the 10 in the notebook): (a) good, (b) repetition, (c) lost content, (d) hallucination.}
+\label{tab:ex}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedleft\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{4.3cm}@{}}
+\toprule
+ & English source & Reference & Model 1 (beam-4) & MarianMT \\
+\midrule
+(a) & His heart did not lie of what he saw. & \ur{جو کچھ انہوں نے دیکھا ان کے دل نے اس کو جھوٹ نہ مانا} & \ur{دل نے کہا جو کچھ اس نے جھوٹ نہیں دیکھا تھا} & \ur{دل نے جھوٹ نہیں کہا جسے (پیغمبر نے) دیکھا} \\
+\addlinespace
+(b) & And made therein mountains standing firm, lofty (in stature); and provided for you water sweet (and wholesome)? & \ur{اور ہم نے اس میں بلند و بالا پہاڑ بنائے اور تمہیں خوشگوار (اور میٹھے) پانی سے سیراب کیا۔} & \ur{اور اس میں اونچے اونچے اونچے اونچے اونچے اونچے اونچے پہاڑ رکھ دیئے، اور ہم نے اس کے لئے پانی پلایا،} & \ur{اور اس میں اونچے اونچے پہاڑ قرار دئے ہیں اور تمہیں شیریں پانی سے سیراب کیا ہے} \\
+\addlinespace
+(c) & There's only one thing you can do here, Mr Navorski. & \ur{یہاں ایک ہی کام ہے نوورسکی صاحب، جو آپ کر سکتے ہیں۔} & \ur{تمہیں صرف ایک ہوشیار ہے.} & \ur{یہاں آپ یہاں کیا کر سکتے ہیں ایک ہی چیز ہے، ناورسکی صاحب.} \\
+\addlinespace
+(d) & TO GET ALL HER STUFF MOVED IN WITHOUT ME IN THE WAY. & \ur{اور یہ آپ ماں ایک موقع دونگا.} & \ur{[بلغارین لہجہ ذیل} & \ur{راستے میں اس کے تمام بچے کے ساتھ اسی طرح میں منتقل کرنے کے لئے.} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{c1_attention_heatmaps.png}
+\caption{Bahdanau attention of Model 1 (rows: Urdu output pieces; columns: English source pieces; $\square$ = word-boundary piece). Left: an all-caps subtitle is split into single letters, attention is diffuse, and the output is unrelated. Right: a Qur'an-style input gets more focused attention.}
+\label{fig:att}
+\end{figure*}
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} gives the statistics. Urdu sentences are about 15\% longer than English ones. The test set contains much longer sentences than the filtered training set (up to 291 words, against a training limit of 30). Despite word-level OOV rates of 14.8\% (English) and 18.4\% (Urdu) of test word types, the BPE tokenisers leave almost no unknown pieces (0.008\% for Urdu).
+
+\begin{table}[h]
+\centering
+\caption{Dataset statistics (words; OOV is relative to the training subset).}
+\label{tab:stats}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & English & Urdu \\
+\midrule
+Train: mean / median length & 13.88 / 13 & 16.04 / 15 \\
+Test: mean / median / max length & 17.95 / 12 / 291 & 21.61 / 15 / 301 \\
+Training vocabulary (word types) & 14,946 & 15,153 \\
+Test OOV (\% tokens / \% types) & 2.21 / 14.75 & 2.60 / 18.39 \\
+BPE pieces per test sentence & 24.5 & 25.8 \\
+Test \texttt{<unk>} rate after BPE & 0.000\% & 0.008\% \\
+\midrule
+Train / validation / test pairs & \multicolumn{2}{c}{80,000 / 2,000 / 2,000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Learning Setting}
+\textbf{Tokenisation:} a separate SentencePiece BPE model [4] with 8,000 pieces per language, trained on the training subset only. BPE splits rare and inflected Urdu words into frequent sub-words, which avoids most \texttt{<unk>} tokens and keeps the softmax small. \textbf{Model 1} is a bidirectional GRU encoder (embedding 256, 512 per direction) and a GRU decoder (512) with Bahdanau additive attention [2], $e_{t,i}=v^\top\tanh(W_e h_i + W_d s_{t-1})$. It has 24.9\,M parameters and was trained with cross-entropy and teacher forcing. \textbf{Model 2} is MarianMT \texttt{Helsinki-NLP/opus-mt-en-ur} [3], a 76.4\,M-parameter Transformer trained on OPUS, used without fine-tuning. Model 1 is decoded greedily and with beam search ($k=4$, length normalisation $\alpha=0.6$). MarianMT uses beam search ($k=4$).
+
+\subsection{Data Split Approach}
+Train on the 80,000-pair subset, early-stop on the official validation set (2,000 pairs), and evaluate once on the official test set (2,000 pairs). The seed is 42 everywhere. The tokenisers are fitted on training data only.
+
+\subsection{Parameter Settings}
+Table~\ref{tab:hp} lists the training settings of Model 1.
+
+\begin{table}[h]
+\centering
+\caption{Model 1 settings and training run.}
+\label{tab:hp}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Vocabulary (BPE, per language) & 8,000 \\
+Embedding / hidden size & 256 / 512 (encoder bidirectional) \\
+Dropout / teacher-forcing ratio & 0.3 / 0.9 \\
+Optimiser / learning rate / batch & Adam / $10^{-3}$ / 64 \\
+Gradient clipping / max. pieces & 1.0 / 64 \\
+Early stopping & val.\ loss, patience 3, max 20 epochs \\
+Epochs run / best epoch & 5 / 2 \\
+Hardware / training time & Tesla T4 / 17.1 min ($\approx$204 s/epoch) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} gives BLEU and chrF, Table~\ref{tab:len} the BLEU per source-length bucket, Table~\ref{tab:ex} example translations and Fig.~\ref{fig:att} two attention maps (the loss curves are in the notebook).
+
+\begin{table}[h]
+\centering
+\caption{Test results on the 2,000 OPUS-100 test pairs (sacreBLEU).}
+\label{tab:res}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System & BLEU & chrF & Avg.\ words \\
+\midrule
+Model 1, greedy & 5.02 & 21.39 & 16.14 \\
+Model 1, beam-4 & 5.66 & 21.88 & 14.66 \\
+MarianMT, beam-4 & \textbf{25.66} & \textbf{46.34} & 23.15 \\
+\midrule
+Reference & -- & -- & 21.61 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{BLEU by source-sentence length (English words).}
+\label{tab:len}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Length ($n$) & 1--10 (903) & 11--20 (469) & 21--30 (265) & $>$30 (363) \\
+\midrule
+Model 1, greedy & 5.76 & 8.20 & 6.50 & 2.56 \\
+Model 1, beam-4 & 6.62 & 9.13 & 7.16 & 3.19 \\
+MarianMT & 25.65 & 24.75 & 23.11 & 27.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+
+
+
+\subsection{Analysis}
+\textbf{Gap to the pretrained model, and contamination.} MarianMT is about 20 BLEU and 24 chrF points better. It has three times as many parameters, uses a Transformer instead of a GRU, and was trained on (essentially) all of OPUS, whereas Model 1 saw 80,000 pairs for 17 minutes. Its training data very likely overlaps with OPUS-100, which is sampled from the same corpora, so its test score is probably inflated by \emph{contamination}. Its \emph{highest} BLEU is on the longest sentences ($>$30 words: 27.06), where a model normally does worst. This is consistent with having seen such sentences (or their sources, e.g.\ fixed Qur'an translations) during training. Model 1 overfitted quickly: training loss fell from 3.95 to 1.87, but validation loss was lowest at epoch 2 (4.37) and then rose to 4.64 by epoch 5. Removing sentences over 30 words also removed 287,124 pairs, which left a training set dominated by short religious verses. The validation set, by contrast, is mostly subtitles.
+
+\textbf{Which errors dominate?} Reading the 10 examples, Model 1 produces fluent-looking Urdu with correct SOV order, so word order is \emph{not} the main problem. The main problem is meaning (adequacy). Only religious-domain sentences came close to acceptable, e.g.\ (a) in Table~\ref{tab:ex}. Other outputs drop content, e.g.\ the name in (c) and ``18th birthday'' elsewhere, or have the wrong meaning. Two of the ten (all-caps or hashtag inputs) \emph{hallucinate} the same memorised subtitle fragment, as in (d). Repetition also occurs (b): 15.5\% of beam outputs contain a repeated 3-gram, against 8.2\% for MarianMT. Untranslated English appears in 2.4\% of outputs, and \texttt{<unk>} never appears, thanks to BPE.
+
+\textbf{Sentence length and beam search.} Model 1 is best on 11--20-word sources (BLEU 9.13 with beam) and collapses above 30 words (3.19). Those lengths never occurred in training (the cleaning limit was 30 words), and sources are cut to 64 pieces. Beam search improves BLEU in every bucket ($+0.63$ to $+0.93$; overall $5.02\rightarrow5.66$) but shortens the outputs (length ratio 0.68 vs.\ 0.75), which increases BLEU's brevity penalty. MarianMT is stable across lengths (23.1--27.1).
+
+\textbf{Limitations.} The web-crawled references are noisy (several are loose or wrong translations). BLEU is harsh for a morphologically rich language, so chrF is more forgiving. There was only one training run, and training time on a free GPU was limited.
+
+\section{Conclusion}
+A small GRU--attention model trained in 17 minutes learned fluent Urdu word order but not reliable meaning (BLEU 5.66). The pretrained MarianMT reached 25.66 BLEU, but probably benefits from overlap with OPUS. Next, I would balance the domains in the training subset, keep longer sentences, and fine-tune MarianMT instead of training from scratch.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, Claude Opus 5.5) to explain the task, to draft the notebook code (data cleaning, SentencePiece tokenisation, the GRU--attention model, training with checkpoints, greedy and beam decoding, MarianMT evaluation, BLEU/chrF, attention plots and error diagnostics) and to draft the text of this report from my notebook outputs. The following parts were generated or substantially assisted by AI: all notebook code cells and the first draft of all report sections. I verified this content by running the full notebook on a Colab T4 GPU, checking that every number in this report matches my notebook output, reading the example translations myself, and reviewing it against the course slides and the PyTorch, Hugging Face and sacreBLEU documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{opus100} B. Zhang, P. Williams, I. Titov and R. Sennrich, ``Improving massively multilingual neural machine translation and zero-shot translation,'' in \emph{Proc. ACL}, 2020.
+\bibitem{bahdanau} D. Bahdanau, K. Cho and Y. Bengio, ``Neural machine translation by jointly learning to align and translate,'' in \emph{Proc. ICLR}, 2015.
+\bibitem{opusmt} J. Tiedemann and S. Thottingal, ``OPUS-MT -- Building open translation services for the world,'' in \emph{Proc. EAMT}, 2020.
+\bibitem{spm} T. Kudo and J. Richardson, ``SentencePiece: A simple and language independent subword tokenizer,'' in \emph{Proc. EMNLP (Demo)}, 2018.
+\bibitem{sacrebleu} M. Post, ``A call for clarity in reporting BLEU scores,'' in \emph{Proc. WMT}, 2018.
+\end{thebibliography}}
+
+\end{document}
