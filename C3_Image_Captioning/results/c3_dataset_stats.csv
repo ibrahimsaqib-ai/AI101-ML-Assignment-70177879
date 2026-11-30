@@ -1,0 +1,7 @@
+Property,Value
+Images / captions,"8,091 / 40,455"
+Split (images): train / val / test,6000 / 1000 / 1091
+Caption length (words): mean / median / max,10.8 / 10 / 36
+Training vocabulary (all words),"7,383"
+Training vocabulary (freq ≥ 5) + 4 special tokens,"2,542 + 4 = 2,546"
+Training word tokens covered after threshold,97.49%

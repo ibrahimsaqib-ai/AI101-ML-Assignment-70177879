@@ -1,0 +1,14 @@
+{
+  "gpu": "Tesla T4",
+  "m1_minutes": 0.603691816329956,
+  "m2_minutes": 6.532343383630117,
+  "m1_epochs": 10,
+  "m2_epochs": 11,
+  "m1_params_M": 2.42277,
+  "m2_params_M": 11.534067,
+  "best_model_by_val": "Model 2 (attention)",
+  "val_bleu4_beam3": {
+    "Model 1 (merge)": 20.459434848562598,
+    "Model 2 (attention)": 23.169628736635758
+  }
+}

@@ -1,0 +1,4 @@
+Captions,% mention a number word,% mention a colour,male : female mentions,gender error rate (%),n gender-checked
+Model 1 (merge) beam-3,17.32,59.76,383 : 178,13.47,193
+Model 2 (attention) beam-3,23.01,53.71,345 : 183,8.72,195
+References —,20.26,39.87,346 : 163,0.0,236

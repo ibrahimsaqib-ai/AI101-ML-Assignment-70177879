@@ -1,0 +1,8 @@
+Model,Decoding,BLEU-1,BLEU-2,BLEU-3,BLEU-4,Distinct words,Avg length,% unique captions
+Model 1 (merge),greedy,55.53,38.23,25.48,16.79,414,11.41,85.7
+Model 1 (merge),beam-3,57.73,39.7,26.8,17.9,383,10.96,81.76
+Model 1 (merge),beam-5,58.84,40.72,27.77,18.63,392,10.41,78.28
+Model 2 (attention),greedy,60.61,43.23,30.16,20.53,372,10.24,89.55
+Model 2 (attention),beam-3,63.54,46.19,33.19,23.12,349,9.9,86.71
+Model 2 (attention),beam-5,63.86,46.62,33.43,23.19,349,9.47,83.87
+Reference captions (all 5),—,,,,,3338,10.75,100.0
