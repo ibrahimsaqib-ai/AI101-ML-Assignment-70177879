@@ -1,0 +1,5 @@
+,Area,Area,ConvexArea,ConvexArea,EquivDiameter,EquivDiameter,Perimeter,Perimeter,MinorAxisLength,MinorAxisLength
+,mean,std,mean,std,mean,std,mean,std,mean,std
+Class,,,,,,,,,,
+DERMASON,32118.7109,4676.1295,32498.4351,4710.7536,201.6838,14.7822,665.2095,50.4675,165.6571,12.5499
+SIRA,44729.1286,4546.7699,45273.0998,4595.4971,238.3353,12.1338,796.4187,44.3771,190.8002,9.1568

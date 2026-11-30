@@ -1,0 +1,8 @@
+Property,Value
+Samples (raw → after removing duplicates),13611 → 13543
+Features (numeric / categorical / text),16 / 0 / 0
+Classes,7
+Largest / smallest class,DERMASON 3546 / BOMBAY 522 (ratio 6.8)
+Missing values (%),0.0
+Feature pairs with |r| > 0.9,21
+Train / validation / test (stratified),9480 / 2031 / 2032

@@ -1,0 +1,39 @@
+Model,params,class_weight,val_macro_f1,val_accuracy
+Logistic Regression,"{'clf__C': 0.1, 'clf__class_weight': None}",None,0.9272808565624581,0.9172821270310192
+Logistic Regression,"{'clf__C': 0.1, 'clf__class_weight': 'balanced'}",balanced,0.9277441388970165,0.9153126538650911
+Logistic Regression,"{'clf__C': 1, 'clf__class_weight': None}",None,0.9301871768927288,0.9202363367799113
+Logistic Regression,"{'clf__C': 1, 'clf__class_weight': 'balanced'}",balanced,0.9289113963934897,0.9167897587395372
+Logistic Regression,"{'clf__C': 10, 'clf__class_weight': None}",None,0.930520105220831,0.9207287050713934
+Logistic Regression,"{'clf__C': 10, 'clf__class_weight': 'balanced'}",balanced,0.9279681754957186,0.9153126538650911
+Logistic Regression,"{'clf__C': 100, 'clf__class_weight': None}",None,0.9320397892875639,0.9222058099458394
+Logistic Regression,"{'clf__C': 100, 'clf__class_weight': 'balanced'}",balanced,0.9263763592264876,0.9148202855736091
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': None, 'clf__gamma': 'scale'}",None,0.9385511464157835,0.9281142294436239
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': None, 'clf__gamma': 0.01}",None,0.9297628049799487,0.9187592319054653
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': None, 'clf__gamma': 0.1}",None,0.9395278170727862,0.9290989660265879
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__gamma': 'scale'}",balanced,0.9369571345390002,0.9266371245691778
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__gamma': 0.01}",balanced,0.9312954360476675,0.9207287050713934
+SVM (RBF),"{'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__gamma': 0.1}",balanced,0.9386306688632454,0.9281142294436239
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': None, 'clf__gamma': 'scale'}",None,0.93806472615947,0.9281142294436239
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': None, 'clf__gamma': 0.01}",None,0.9379218370739661,0.9281142294436239
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': None, 'clf__gamma': 0.1}",None,0.9368743417265051,0.9271294928606598
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': 'balanced', 'clf__gamma': 'scale'}",balanced,0.937746452889748,0.9271294928606598
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': 'balanced', 'clf__gamma': 0.01}",balanced,0.9357604357551325,0.9256523879862137
+SVM (RBF),"{'clf__C': 10, 'clf__class_weight': 'balanced', 'clf__gamma': 0.1}",balanced,0.9383176613485193,0.9286065977351059
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': None, 'clf__gamma': 'scale'}",None,0.9385452753353293,0.9281142294436239
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': None, 'clf__gamma': 0.01}",None,0.9373271591752713,0.9276218611521418
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': None, 'clf__gamma': 0.1}",None,0.9361244905721373,0.9246676514032496
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': 'balanced', 'clf__gamma': 'scale'}",balanced,0.9382682962645398,0.9276218611521418
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': 'balanced', 'clf__gamma': 0.01}",balanced,0.9374512949398104,0.9276218611521418
+SVM (RBF),"{'clf__C': 100, 'clf__class_weight': 'balanced', 'clf__gamma': 0.1}",balanced,0.9369475490374987,0.9261447562776958
+Random Forest,"{'clf__class_weight': None, 'clf__max_depth': None, 'clf__n_estimators': 200}",None,0.9328454287376833,0.9212210733628754
+Random Forest,"{'clf__class_weight': None, 'clf__max_depth': None, 'clf__n_estimators': 500}",None,0.9326053705928888,0.9207287050713934
+Random Forest,"{'clf__class_weight': None, 'clf__max_depth': 20, 'clf__n_estimators': 200}",None,0.9326396763986731,0.9207287050713934
+Random Forest,"{'clf__class_weight': None, 'clf__max_depth': 20, 'clf__n_estimators': 500}",None,0.9318544461766953,0.9197439684884293
+Random Forest,"{'clf__class_weight': 'balanced', 'clf__max_depth': None, 'clf__n_estimators': 200}",balanced,0.9316223827741555,0.9202363367799113
+Random Forest,"{'clf__class_weight': 'balanced', 'clf__max_depth': None, 'clf__n_estimators': 500}",balanced,0.9308681988322268,0.9192516001969473
+Random Forest,"{'clf__class_weight': 'balanced', 'clf__max_depth': 20, 'clf__n_estimators': 200}",balanced,0.9318635055363026,0.9202363367799113
+Random Forest,"{'clf__class_weight': 'balanced', 'clf__max_depth': 20, 'clf__n_estimators': 500}",balanced,0.932719089173931,0.9212210733628754
+MLP,"{'clf__alpha': 0.0001, 'clf__hidden_layer_sizes': (64,)}",n/a,0.9375069007899611,0.9266371245691778
+MLP,"{'clf__alpha': 0.0001, 'clf__hidden_layer_sizes': (128, 64)}",n/a,0.930442854889314,0.9187592319054653
+MLP,"{'clf__alpha': 0.001, 'clf__hidden_layer_sizes': (64,)}",n/a,0.9389396232157008,0.9281142294436239
+MLP,"{'clf__alpha': 0.001, 'clf__hidden_layer_sizes': (128, 64)}",n/a,0.9307864831117516,0.9202363367799113
