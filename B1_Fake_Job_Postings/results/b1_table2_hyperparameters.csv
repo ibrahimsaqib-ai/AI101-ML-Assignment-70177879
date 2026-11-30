@@ -1,0 +1,4 @@
+Model,Search space,Selected,Val PR-AUC,Threshold (max val F1),Val F1 at threshold
+Logistic Regression,"C ∈ [0.1, 1, 10]",C = 10,0.9378,0.7751,0.8917
+Linear SVM,"C ∈ [0.01, 0.1, 1]",C = 1,0.9454,0.0965,0.8934
+LightGBM,"num_leaves ∈ [31, 63]; n_estimators ∈ [300, 600]",n_estimators = 300; num_leaves = 63,0.9474,0.0321,0.8779

@@ -1,0 +1,9 @@
+,fraud rate %,group,n
+0,15.84,has_company_logo,
+1,2.02,has_company_logo,
+Part-time,9.46,employment_type,772.0
+(missing),6.88,employment_type,3428.0
+Other,6.67,employment_type,225.0
+Full-time,4.26,employment_type,11423.0
+Contract,2.84,employment_type,1514.0
+Temporary,0.84,employment_type,237.0

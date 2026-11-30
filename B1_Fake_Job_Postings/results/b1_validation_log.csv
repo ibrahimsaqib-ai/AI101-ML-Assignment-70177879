@@ -1,0 +1,11 @@
+Model,params,val PR-AUC
+Logistic Regression,{'C': 0.1},0.6501
+Logistic Regression,{'C': 1},0.8995
+Logistic Regression,{'C': 10},0.9378
+Linear SVM,{'C': 0.01},0.6908
+Linear SVM,{'C': 0.1},0.9272
+Linear SVM,{'C': 1},0.9454
+LightGBM,"{'n_estimators': 300, 'num_leaves': 31}",0.9393
+LightGBM,"{'n_estimators': 300, 'num_leaves': 63}",0.9474
+LightGBM,"{'n_estimators': 600, 'num_leaves': 31}",0.946
+LightGBM,"{'n_estimators': 600, 'num_leaves': 63}",0.9467

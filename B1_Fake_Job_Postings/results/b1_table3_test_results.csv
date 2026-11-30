@@ -1,0 +1,4 @@
+Model,Precision (fraud),Recall (fraud),F1 (fraud),PR-AUC,ROC-AUC,Accuracy,TP,FP,FN
+Logistic Regression,0.945,0.8047,0.8692,0.934,0.9918,0.9883,103,6,25
+Linear SVM,0.9375,0.8203,0.875,0.941,0.9921,0.9886,105,7,23
+LightGBM,0.8496,0.8828,0.8659,0.947,0.9937,0.9867,113,20,15

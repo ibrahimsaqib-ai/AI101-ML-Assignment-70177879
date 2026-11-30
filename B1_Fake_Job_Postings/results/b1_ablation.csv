@@ -1,0 +1,4 @@
+Features,n features,threshold,Precision (fraud),Recall (fraud),F1 (fraud),PR-AUC,ROC-AUC,Accuracy,TP,FP,FN
+structured,100,0.4501,0.9035,0.8047,0.8512,0.921,0.9905,0.9864,103,11,25
+text,20000,0.0484,0.7852,0.8281,0.8061,0.8936,0.9881,0.9807,106,29,22
+combined,20100,0.0321,0.8496,0.8828,0.8659,0.947,0.9937,0.9867,113,20,15

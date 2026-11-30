@@ -1,0 +1,9 @@
+Property,Value
+Postings (raw → after removing duplicates),17880 → 17599
+Inputs (numeric flags / categorical / text fields),3 / 6 / 5
+Fraudulent / real,856 (4.86%) / 16743
+Columns with > 50% missing,"2 (salary_range, department)"
+Median words per posting (real / fraud),355 / 229
+Training vocabulary (unigrams),"81,309"
+Engineered features (numeric / categorical / TF-IDF max),"27 / 6 / 20,000"
+Train / validation / test (stratified),12319 / 2640 / 2640
