@@ -1,0 +1,6 @@
+System,ROUGE-1,ROUGE-2,ROUGE-L,Avg words
+Lead-1 baseline,16.31,1.54,11.96,20.64
+"Model 1 (GRU+attn), greedy",21.23,4.42,17.23,18.38
+"Model 1 (GRU+attn), beam-4",20.72,4.78,16.79,15.61
+"Model 2 (T5-small), beam-4",31.16,9.62,24.19,17.46
+Reference summaries,,,,21.31

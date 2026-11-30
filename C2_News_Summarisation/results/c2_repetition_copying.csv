@@ -1,0 +1,6 @@
+System,% with repeated 3-gram,Distinct-2 (%),Novel bigrams vs article (%)
+Lead-1 baseline,0.5,78.9,0.0
+"Model 1 (GRU+attn), greedy",29.1,26.42,85.49
+"Model 1 (GRU+attn), beam-4",15.8,23.97,85.76
+"Model 2 (T5-small), beam-4",0.3,61.78,55.92
+Reference summaries,0.4,74.81,82.87

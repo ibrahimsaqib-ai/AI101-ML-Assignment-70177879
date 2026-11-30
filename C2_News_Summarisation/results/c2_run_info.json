@@ -1,0 +1,9 @@
+{
+  "gpu": "Tesla T4",
+  "m1_minutes": 23.375874026616415,
+  "m1_epochs": 6,
+  "m1_best_epoch": 3,
+  "t5_minutes": 38.85638058582942,
+  "t5_epochs": 3,
+  "m1_params_M": 43.31328
+}

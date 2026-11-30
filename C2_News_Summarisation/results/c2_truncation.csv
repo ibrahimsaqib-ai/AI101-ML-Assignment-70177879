@@ -1,0 +1,5 @@
+System,"ROUGE-L, fits in 400 pieces","ROUGE-L, truncated (> 400)"
+Lead-1 baseline,11.67,12.25
+"Model 1 (GRU+attn), greedy",18.18,16.26
+"Model 1 (GRU+attn), beam-4",18.53,15.0
+"Model 2 (T5-small), beam-4",25.96,22.37

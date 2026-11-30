@@ -1,0 +1,4 @@
+Split,Official size,Empty document/summary removed,Sampled (seed 42)
+train,204045,28,20000
+validation,11332,5,1000
+test,11334,1,1000
