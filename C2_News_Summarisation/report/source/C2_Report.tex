@@ -1,0 +1,206 @@
+% AI-101 ML Assignment -- Task C2 report (two-column, 10 pt, A4)
+% Compiles with pdfLaTeX (Overleaf: set compiler to pdfLaTeX). Figures are read from figures/ or ../figures/
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,top=1.5cm,bottom=1.6cm,left=1.5cm,right=1.5cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlist{nosep,leftmargin=*}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+{\Large\bfseries Task C2: Abstractive News Summarisation on XSum}\\[4pt]
+Muhammad Ibrahim Saqib \quad $|$ \quad Roll No.\ 70177879 \quad $|$ \quad Section BS-RAI-A\\[2pt]
+{\footnotesize Repository: \url{https://github.com/ibrahimsaqib-ai/AI101-ML-Assignment-70177879} \quad $|$ \quad Instructor: Dr.\ Muhammad Awais, AI Architect}
+\end{center}
+\vspace{2pt}
+}]
+
+\section{Introduction}
+Readers increasingly see news only as a headline-length summary. \emph{Abstractive} summarisation writes a new sentence instead of copying sentences from the article. XSum is a hard test of this ability, because every BBC article comes with a one-sentence summary written by a journalist. I compared a Lead-1 baseline, a GRU encoder--decoder with Bahdanau attention trained from scratch, and a fine-tuned T5-small, all on 20,000 training articles. \textbf{Main finding:} T5-small reaches ROUGE-1/2/L of 31.16/9.62/24.19, against 21.23/4.42/17.23 for the GRU model and 16.31/1.54/11.96 for Lead-1. However, reading its outputs shows that a high ROUGE score does not guarantee faithful summaries.
+
+\section{Problem Statement}
+Given an article $x=(x_1,\dots,x_n)$ of several hundred words, generate a one-sentence summary $y=(y_1,\dots,y_m)$ by learning $p(y\mid x)=\prod_t p(y_t\mid y_{<t},x)$. This is \emph{sequence-to-sequence generation}. Success is measured by ROUGE-1, ROUGE-2 and ROUGE-L F1 [4] against the reference summary, plus the average output length. The constraints are long inputs that must be truncated, highly abstractive targets, and a free GPU.
+
+\section{Dataset Used}
+I used XSum [1] (Hugging Face \texttt{EdinburghNLP/xsum}): 226,711 BBC articles from 2010--2017 with professionally written one-sentence summaries. After removing documents or summaries that were empty (28 train, 5 validation, 1 test), I sampled \textbf{20,000 training, 1,000 validation and 1,000 test} articles with seed 42 from the official splits, as the task requires.
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} gives the statistics. The articles are long and right-skewed (p95 = 931 words), and the summaries are short (21 words), so the median compression ratio is 14.3. \textbf{83\% of the bigrams in the reference summaries do not occur in the article}, which shows that the summaries are written in new words rather than copied.
+
+\begin{table}[h]
+\centering
+\caption{Dataset statistics (words).}
+\label{tab:stats}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Train (20k) & Test (1k) \\
+\midrule
+Article length: mean / median / p95 & 374 / 297 / 931 & 386 / 298 / 914 \\
+Summary length: mean / median / p95 & 21.1 / 21 / 30 & 21.3 / 21 / 31 \\
+Compression ratio (median) & 14.3 & 14.1 \\
+Novel summary bigrams (\%) & 83.0 & 82.9 \\
+Articles cut: Model 1 (400) / T5 (512) & -- & 49.2\% / 38.8\% \\
+\midrule
+Official sizes (train / val / test) & \multicolumn{2}{c}{204,045 / 11,332 / 11,334} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Learning Setting}
+\textbf{Lead-1} uses the first sentence of the article as the summary. \textbf{Model 1} is a GRU encoder--decoder with Bahdanau attention [2], trained from scratch. It uses a shared SentencePiece BPE vocabulary of 16,000 pieces [5], trained on the training articles and summaries only. The encoder is a bidirectional GRU (embedding 256, 512 per direction) and the decoder a GRU (512) with additive attention over the encoder states. Articles are cut to 400 pieces and summaries to 40, and the model has 43.3\,M parameters. \textbf{Model 2} is the pretrained T5-small [3] (60.5\,M parameters), fine-tuned with the input prefix ``\texttt{summarize:\,}'', inputs of up to 512 tokens and targets of up to 64.
+
+\subsection{Data Split Approach}
+I trained on the 20k sample, used the 1k validation sample for early stopping and validation loss, and evaluated once on the 1k test sample. The seed is 42 everywhere, and the tokenisers were fitted on training data only.
+
+\subsection{Parameter Settings}
+Table~\ref{tab:hp} lists the settings of both models.
+
+\begin{table}[h]
+\centering
+\caption{Training and decoding settings.}
+\label{tab:hp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Model 1 (GRU+attn) & Model 2 (T5-small) \\
+\midrule
+Optimiser, lr & Adam, $10^{-3}$ & AdamW, $3{\times}10^{-4}$, warm-up \\
+Batch / dropout & 32 / 0.3 & 16 / (pretrained) \\
+Teacher forcing & 0.9 & 1.0 \\
+Epochs & early stop, patience 3 & 3 (fixed) \\
+Epochs run (best) & 6 (3) & 3 (3) \\
+Best val.\ loss & 4.861 & 2.462 \\
+Train time (Tesla T4) & 23.4 min & 38.9 min \\
+Decoding & greedy; beam 4 & beam 4, no-repeat 3-gram \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} gives the ROUGE results, Table~\ref{tab:rep} the truncation and repetition analysis, Table~\ref{tab:ex} three example summaries, and Fig.~\ref{fig:loss} the loss curves.
+
+\begin{table}[h]
+\centering
+\caption{Test results on 1,000 XSum articles (ROUGE F1 $\times$100).}
+\label{tab:res}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & R-1 & R-2 & R-L & Avg.\ words \\
+\midrule
+Lead-1 baseline & 16.31 & 1.54 & 11.96 & 20.6 \\
+Model 1, greedy & 21.23 & 4.42 & 17.23 & 18.4 \\
+Model 1, beam-4 & 20.72 & 4.78 & 16.79 & 15.6 \\
+T5-small, beam-4 & \textbf{31.16} & \textbf{9.62} & \textbf{24.19} & 17.5 \\
+\midrule
+Reference & -- & -- & -- & 21.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Truncation, repetition and copying on the test set. ``Fits'' and ``cut'' split articles at Model 1's 400-piece limit (51\% / 49\%).}
+\label{tab:rep}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{ROUGE-L} & Rep.\ & Distinct- & Novel \\
+ \cmidrule(lr){2-3}
+System & fits & cut & 3-gr.\ \% & 2 \% & bigr.\ \% \\
+\midrule
+Lead-1 & 11.67 & 12.25 & 0.5 & 78.9 & 0.0 \\
+Model 1, greedy & 18.18 & 16.26 & 29.1 & 26.4 & 85.5 \\
+Model 1, beam-4 & 18.53 & 15.00 & 15.8 & 24.0 & 85.8 \\
+T5-small & 25.96 & 22.37 & 0.3 & 61.8 & 55.9 \\
+Reference & -- & -- & 0.4 & 74.8 & 82.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{c2_loss_curves.png}
+\caption{Loss curves: Model 1 (left) overfits after epoch 3; T5-small (right) improves steadily.}
+\label{fig:loss}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Example test summaries (from the 5 in the notebook). \textit{Italic} = fact not supported by the article.}
+\label{tab:ex}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Article (start) & Reference & Model 1 (beam-4) & T5-small \\
+\midrule
+Adrian Evans, 44, from Tipton, died along with his father \ldots\ All three men were Walsall FC fans. At least 30 Britons were among 38 people \ldots & Scarves have been laid at Walsall FC's ground in memory of three people from the Black Country who died in the Tunisian beach attack. & The father of a man who died in the \textit{Hillsborough disaster} has been named by police. & The family of a footballer killed in the Sousse attack on a beach \textit{in Worcester} have paid tribute to the family. \\
+\addlinespace
+Taylor already knew he was through before his 7-5 win over Adrian Lewis \ldots\ & Phil Taylor set up a Premier League play-off semi-final with Peter Wright after claiming the last qualifying spot in Aberdeen. & \textit{Andy Murray} will play-off at the end of the season after a six-year-old boy at the \textit{Houston Open}. & Phil Taylor will play Peter Wright in the Premier League semi-finals of the \textit{2018 PDC World Championship} on Thursday. \\
+\addlinespace
+It follows a decision by the city's three further education colleges to join a national pay bargaining system \ldots & Lecturers at colleges in Glasgow will not take part in two planned national strikes next week. & Glasgow has agreed to pay a payday strike pay dispute over pay pay. & Three Glasgow colleges \textit{have been forced to strike} in a dispute over pay. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Analysis}
+\textbf{Why Lead-1 does poorly on XSum.} Lead-1 scores only 1.54 ROUGE-2, which is consistent with the original XSum paper [1]. On datasets such as CNN/DailyMail, the opening sentences already summarise the story, so lead baselines are hard to beat. XSum was built to avoid this. The journalist's summary is a separate sentence (83\% novel bigrams), and the BBC's first sentence is often a quote or background detail rather than the main point.
+
+\textbf{Hallucination (20 T5 summaries read by me).} I checked 20 of T5's test summaries (notebook Section 6.5) against their full articles. \textbf{I judged 13 of the 20 to contain at least one fact not supported by the article}; the other 7 were faithful or only garbled. AI-assisted draft judgements with reasons are in \texttt{results/c2\_hallucination\_judgements.csv}. Typical errors were wrong names or roles (Snowden as ``the son of a Russian CIA agent''; an invented ``Dale United''), wrong results (Froome ``second'' instead of 23rd), merged people (a priest confused with the Pope's former butler), and, in the examples of Table~\ref{tab:ex}, a wrong place (``in Worcester'' for a Tunisian beach attack) and a reversed claim (colleges ``forced to strike'' when they had opted out). ROUGE does not penalise such errors, because the summaries share many words with the reference. Model 1 hallucinates far more: it produces fluent but unrelated stories with invented people (\emph{Andy Murray}, \emph{Hillsborough}), and 85.8\% of its bigrams are novel, more than in the references.
+
+\textbf{What truncation costs.} Model 1 sees only the first 400 pieces of 49.2\% of the test articles, and T5 sees only the first 512 tokens of 38.8\%. ROUGE-L is lower on the truncated (longer) articles for both neural models (Model 1 beam-4: $18.53\rightarrow15.00$; T5: $25.96\rightarrow22.37$), while Lead-1 is unaffected ($11.67$ vs.\ $12.25$). Part of this gap is likely to come from the missing text, although long articles may also be harder to summarise in themselves.
+
+\textbf{Repetition in Model 1.} 29.1\% of Model 1's greedy summaries repeat a 3-gram (e.g.\ ``pay dispute over pay pay''), against 0.4\% of the references, and its distinct-2 rate is only 26\%. The GRU decoder has no coverage mechanism: its state does not record which source parts were already used, so attention can return to the same words. Maximum-likelihood training also favours frequent phrases. Beam search halves the repetition (15.8\%), and T5 avoids it almost completely (0.3\%) because generation forbids repeating any 3-gram. Model 1 also overfits after epoch 3 (validation loss $4.86\rightarrow5.03$ while training loss keeps falling, Fig.~\ref{fig:loss}). T5, starting from pretrained weights, improves steadily and copies more from the article (55.9\% novel bigrams), which is safer for faithfulness.
+
+\textbf{Limitations.} Only 20k of the 204k training articles and one run each; ROUGE ignores factual correctness; T5's pretraining data may include BBC news; only 20 summaries were checked for faithfulness.
+
+\section{Conclusion}
+Pretraining matters most: a fine-tuned T5-small beat a GRU-attention model trained from scratch by about 10 ROUGE-1 points with similar training time. Both models, however, invent facts (13 of 20 checked T5 summaries), which ROUGE does not detect. Next, I would add a copy/coverage mechanism, use the full training set and measure faithfulness directly.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, Claude Opus 5.5) to explain the task, to draft the notebook code (data sampling and statistics, Lead-1, the GRU--attention model, T5 fine-tuning with checkpoints, decoding, ROUGE, truncation and repetition analysis, and the hallucination checklist) and to draft the text of this report from my notebook outputs. The following parts were generated or substantially assisted by AI: all notebook code cells and the first draft of all report sections. For the hallucination check, Claude drafted a judgement and reason for each of the 20 T5 summaries (\texttt{results/c2\_hallucination\_judgements.csv}); I then read all 20 myself, and the final count of 13 is my own. I verified this content by running the full notebook on a Colab T4 GPU, checking that every number in this report matches my notebook output, and reviewing it against the course slides and the PyTorch, Hugging Face and rouge-score documentation. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{xsum} S. Narayan, S. B. Cohen and M. Lapata, ``Don't give me the details, just the summary! Topic-aware convolutional neural networks for extreme summarization,'' in \emph{Proc. EMNLP}, 2018.
+\bibitem{bahdanau} D. Bahdanau, K. Cho and Y. Bengio, ``Neural machine translation by jointly learning to align and translate,'' in \emph{Proc. ICLR}, 2015.
+\bibitem{t5} C. Raffel et al., ``Exploring the limits of transfer learning with a unified text-to-text transformer,'' \emph{JMLR}, vol. 21, no. 140, 2020.
+\bibitem{rouge} C.-Y. Lin, ``ROUGE: A package for automatic evaluation of summaries,'' in \emph{Text Summarization Branches Out (ACL Workshop)}, 2004.
+\bibitem{spm} T. Kudo and J. Richardson, ``SentencePiece: A simple and language independent subword tokenizer,'' in \emph{Proc. EMNLP (Demo)}, 2018.
+\end{thebibliography}}
+
+\end{document}
