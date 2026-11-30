@@ -1,0 +1,7 @@
+{
+  "gpu": "Tesla T4",
+  "train_minutes": 17.089159973462422,
+  "epochs": 5,
+  "best_epoch": 2,
+  "params_M": 24.87328
+}

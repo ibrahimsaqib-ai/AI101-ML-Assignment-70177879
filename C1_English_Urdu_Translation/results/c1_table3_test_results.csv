@@ -1,0 +1,5 @@
+System,BLEU,chrF,Avg output words
+"Model 1 (GRU+attn), greedy",5.02,21.39,16.14
+"Model 1 (GRU+attn), beam-4",5.66,21.88,14.66
+"Model 2 (MarianMT), beam-4",25.66,46.34,23.15
+Reference translations,,,21.61

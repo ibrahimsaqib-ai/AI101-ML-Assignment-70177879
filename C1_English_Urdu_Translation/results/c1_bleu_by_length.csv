@@ -1,0 +1,5 @@
+Source length,Sentences,"Model 1 (GRU+attn), greedy","Model 1 (GRU+attn), beam-4","Model 2 (MarianMT), beam-4"
+1–10,903,5.76,6.62,25.65
+11–20,469,8.2,9.13,24.75
+21–30,265,6.5,7.16,23.11
+> 30,363,2.56,3.19,27.06

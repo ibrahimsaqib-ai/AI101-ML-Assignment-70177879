@@ -1,0 +1,8 @@
+Step,Pairs left,Removed
+raw training pairs,753913,0
+1. remove empty source/target,753913,0
+2. remove duplicate pairs,724408,29505
+3. remove length ratio > 3,719690,4718
+4. remove sentences > 30 words,432566,287124
+5. remove targets without Urdu script,431215,1351
+random training subset (seed 42),80000,351215

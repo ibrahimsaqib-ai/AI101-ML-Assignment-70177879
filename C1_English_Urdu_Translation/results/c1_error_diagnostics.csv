@@ -1,0 +1,4 @@
+System,% with ⁇/<unk>,% with untranslated Latin,% with repeated 3-gram,% empty,Length ratio (out/ref words)
+"Model 1 (GRU+attn), greedy",0.0,2.4,17.2,0.0,0.75
+"Model 1 (GRU+attn), beam-4",0.0,2.4,15.5,0.0,0.68
+"Model 2 (MarianMT), beam-4",0.0,0.25,8.15,0.0,1.07
