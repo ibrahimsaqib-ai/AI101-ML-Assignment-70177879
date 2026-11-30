@@ -22,8 +22,9 @@
 | A3 Dry Bean Varieties | [A3_notebook.ipynb](A3_Dry_Bean/A3_notebook.ipynb) | [70177879_A3_Report.pdf](A3_Dry_Bean/report/70177879_A3_Report.pdf) |
 | B2 Wine Review Scores | [B2_notebook.ipynb](B2_Wine_Reviews/B2_notebook.ipynb) | [70177879_B2_Report.pdf](B2_Wine_Reviews/report/70177879_B2_Report.pdf) |
 | B3 Clothing Review Ratings | [B3_notebook.ipynb](B3_Clothing_Reviews/B3_notebook.ipynb) | [70177879_B3_Report.pdf](B3_Clothing_Reviews/report/70177879_B3_Report.pdf) |
+| C2 News Summarisation (XSum) | [C2_notebook.ipynb](C2_News_Summarisation/C2_notebook.ipynb) | [70177879_C2_Report.pdf](C2_News_Summarisation/report/70177879_C2_Report.pdf) |
 
-Not submitted: C2 (News Summarisation) and C3 (Image Captioning).
+Not yet submitted: C3 (Image Captioning).
 
 ## Repository layout
 Each task folder contains the executed notebook (`<Task>_notebook.ipynb`), `figures/` (all plots), `results/` (all result tables as CSV),
@@ -31,7 +32,7 @@ Each task folder contains the executed notebook (`<Task>_notebook.ipynb`), `figu
 
 ## How to run
 1. Open a task notebook in Google Colab (File → Upload notebook), or run locally after `pip install -r requirements.txt` (Python 3.11).
-2. Pool A and B tasks run on CPU. **C1 needs a GPU**: Runtime → Change runtime type → T4 GPU (checkpoints are saved to Google Drive).
+2. Pool A and B tasks run on CPU. **C1 and C2 need a GPU**: Runtime → Change runtime type → T4 GPU (checkpoints are saved to Google Drive).
 3. Runtime → Run all. Datasets are downloaded automatically (UCI via `ucimlrepo`, Kaggle via `kagglehub`, OPUS-100 via Hugging Face `datasets`).
 4. Random seed 42 is fixed in every notebook.
 
