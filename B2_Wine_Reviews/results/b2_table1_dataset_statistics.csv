@@ -1,0 +1,10 @@
+Property,Value
+Reviews (raw → after removing duplicates),129971 → 119988
+Inputs (numeric / categorical / text),1 (price) / 5 / 1 (description)
+Target: points range / mean ± sd,80–100 / 88.44 ± 3.09
+Price missing (%),7.0
+Price range (USD) / median,4–3300 / 25
+Distinct countries / varieties / wineries / tasters,44 / 708 / 16757 / 20
+Words per tasting note (mean / median),40.4 / 40
+Training vocabulary (unigrams),"28,827"
+Train / validation / test,95990 / 11999 / 11999

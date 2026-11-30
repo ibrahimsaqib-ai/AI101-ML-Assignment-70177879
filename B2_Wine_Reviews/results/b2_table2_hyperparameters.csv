@@ -1,0 +1,5 @@
+Model,Search space,Selected,Val MAE
+Mean baseline,—,{},2.525
+Ridge,"alpha ∈ [0.3, 1, 3, 10]",{'alpha': 3},1.1423
+Linear SVR,"C ∈ [0.03, 0.1, 0.3] (epsilon = 0)",{'C': 0.3},1.1601
+LightGBM,"num_leaves ∈ [63, 127]; learning_rate 0.1; colsample_bytree 0.3; early stopping (100 rounds) on validation MAE","{'num_leaves': 127}, 412 trees",1.1169

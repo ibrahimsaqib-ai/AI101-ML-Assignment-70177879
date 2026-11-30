@@ -1,0 +1,11 @@
+Model,params,val MAE,val RMSE,val R2,best_iteration
+Mean baseline,{},2.525,3.0766,-0.0005,
+Ridge,{'alpha': 0.3},1.1824,1.5004,0.762,
+Ridge,{'alpha': 1},1.1533,1.4648,0.7732,
+Ridge,{'alpha': 3},1.1423,1.453,0.7768,
+Ridge,{'alpha': 10},1.1679,1.4873,0.7662,
+Linear SVR,{'C': 0.03},1.3592,1.734,0.6822,
+Linear SVR,{'C': 0.1},1.2091,1.5448,0.7478,
+Linear SVR,{'C': 0.3},1.1601,1.4815,0.768,
+LightGBM,{'num_leaves': 63},1.1177,1.432,0.7833,697.0
+LightGBM,{'num_leaves': 127},1.1169,1.4323,0.7832,412.0

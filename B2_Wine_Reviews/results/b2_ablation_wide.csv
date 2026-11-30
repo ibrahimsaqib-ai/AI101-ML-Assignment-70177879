@@ -1,0 +1,7 @@
+Features,metadata,metadata,metadata,text,text,text,combined,combined,combined
+,MAE,RMSE,R2,MAE,RMSE,R2,MAE,RMSE,R2
+Model,,,,,,,,,
+Mean baseline,2.529,3.092,-0.0,2.529,3.092,-0.0,2.529,3.092,-0.0
+Ridge,1.83,2.316,0.439,1.283,1.627,0.723,1.128,1.44,0.783
+Linear SVR,1.827,2.324,0.435,1.31,1.667,0.71,1.144,1.469,0.774
+LightGBM,1.751,2.225,0.482,1.281,1.632,0.722,1.108,1.419,0.789
