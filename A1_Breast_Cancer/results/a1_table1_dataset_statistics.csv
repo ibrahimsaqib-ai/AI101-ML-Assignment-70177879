@@ -1,0 +1,8 @@
+Property,Value
+Samples (after cleaning),569
+Features (numeric / categorical / text),30 / 0 / 0
+Target classes,"malignant (1), benign (0)"
+Class distribution (malignant / benign),212 (37.3%) / 357 (62.7%)
+Missing values (%),0.0
+Train / test,455 / 114
+CV for tuning,5-fold stratified (train only)

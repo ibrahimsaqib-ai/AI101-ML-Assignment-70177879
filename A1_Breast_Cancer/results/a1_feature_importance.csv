@@ -1,0 +1,16 @@
+LR feature,LR coef,RF feature,RF importance
+worst texture,1.434,worst perimeter,0.138
+radius error,1.233,worst area,0.129
+worst symmetry,1.061,worst concave points,0.116
+mean concave points,0.953,mean concave points,0.095
+worst concavity,0.911,worst radius,0.092
+area error,0.909,mean perimeter,0.053
+compactness error,-0.907,mean radius,0.052
+worst area,0.9,mean concavity,0.044
+worst radius,0.897,mean area,0.044
+mean concavity,0.782,area error,0.033
+perimeter error,0.748,worst concavity,0.033
+worst perimeter,0.723,worst texture,0.017
+worst concave points,0.704,worst compactness,0.016
+fractal dimension error,-0.594,worst symmetry,0.015
+mean texture,0.482,mean compactness,0.014
