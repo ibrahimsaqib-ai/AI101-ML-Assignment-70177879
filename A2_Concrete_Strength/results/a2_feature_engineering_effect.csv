@@ -1,0 +1,6 @@
+Model,raw 8 features,with engineered,RMSE gain (raw − engineered),CV RMSE gain
+Linear Regression,11.191,7.448,3.744,3.35
+Polynomial + Ridge,6.481,5.458,1.023,1.185
+Random Forest,5.207,4.859,0.348,0.192
+Gradient Boosting,4.391,4.295,0.096,0.195
+MLP,5.887,5.457,0.43,0.322

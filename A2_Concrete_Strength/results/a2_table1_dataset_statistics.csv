@@ -1,0 +1,9 @@
+Property,Value
+Samples (raw → after removing duplicates),1030 → 1005
+Features (numeric / categorical / text),8 / 0 / 0
+Target,compressive strength (MPa)
+Target range (MPa),2.33 – 82.60
+Target mean ± sd (MPa),35.25 ± 16.28
+Missing values (%),0.0
+Train / test,804 / 201
+CV for tuning,5-fold (train only)

@@ -1,0 +1,5 @@
+age_group,n,MAE Gradient Boosting,MAE Linear Regression
+1–7 days,56,2.8,10.54
+8–28 days,89,3.48,7.27
+29–90 days,27,2.12,9.2
+91–365 days,29,1.6,10.4
