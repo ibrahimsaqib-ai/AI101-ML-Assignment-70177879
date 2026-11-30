@@ -21,7 +21,7 @@
 | A1 Breast Cancer Diagnosis | [A1_notebook.ipynb](A1_Breast_Cancer/A1_notebook.ipynb) | [70177879_A1_Report.pdf](A1_Breast_Cancer/report/70177879_A1_Report.pdf) |
 | A2 Concrete Strength | [A2_notebook.ipynb](A2_Concrete_Strength/A2_notebook.ipynb) | [70177879_A2_Report.pdf](A2_Concrete_Strength/report/70177879_A2_Report.pdf) |
 | A3 Dry Bean Varieties | [A3_notebook.ipynb](A3_Dry_Bean/A3_notebook.ipynb) | [70177879_A3_Report.pdf](A3_Dry_Bean/report/70177879_A3_Report.pdf) |
-| B1 Fake Job Postings | | |
+| B1 Fake Job Postings | [B1_notebook.ipynb](B1_Fake_Job_Postings/B1_notebook.ipynb) | [70177879_B1_Report.pdf](B1_Fake_Job_Postings/report/70177879_B1_Report.pdf) |
 | B2 Wine Review Scores | | |
 | B3 Clothing Review Ratings | | |
 | C1 English→Urdu Translation | | |
