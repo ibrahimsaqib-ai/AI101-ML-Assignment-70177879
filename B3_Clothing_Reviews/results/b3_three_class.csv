@@ -1,0 +1,4 @@
+Setting,Accuracy,Macro-F1,Weighted-F1,Recall negative,Recall neutral,Recall positive
+5-class model (5-class metrics),0.6396,0.4831,0.6488,,,
+5-class predictions collapsed to 3 classes,0.818,0.6348,0.8256,0.6011,0.4492,0.9071
+Model retrained on 3 classes,0.8195,0.6573,0.8324,0.5983,0.5721,0.8896

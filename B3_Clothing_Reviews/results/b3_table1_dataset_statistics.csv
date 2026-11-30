@@ -1,0 +1,9 @@
+Property,Value
+Reviews (raw → after cleaning),"23486 → 22640 (845 empty text, 1 duplicates)"
+Inputs used (numeric / categorical / text),"3 (Age, log feedback, length) / 3 / 1 (title + text)"
+Excluded inputs,"Recommended IND (leakage), Clothing ID (identifier)"
+Rating 1/2/3/4/5 (%),3.6 / 6.8 / 12.5 / 21.7 / 55.4
+"Age (median, range)",41 (18–99)
+Words per review (mean / median),63.1 / 62
+Training vocabulary (unigrams),"12,631"
+Train / validation / test (stratified),15848 / 3396 / 3396

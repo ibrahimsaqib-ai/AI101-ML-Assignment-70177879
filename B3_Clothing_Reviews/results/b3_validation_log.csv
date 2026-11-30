@@ -1,0 +1,17 @@
+Model,class_weight,params,val macro-F1,val accuracy
+Logistic Regression,None,{'C': 0.3},0.3328,0.6363
+Logistic Regression,None,{'C': 1},0.4192,0.6596
+Logistic Regression,None,{'C': 3},0.4438,0.6584
+Logistic Regression,None,{'C': 10},0.4513,0.6458
+Logistic Regression,balanced,{'C': 0.3},0.4784,0.6137
+Logistic Regression,balanced,{'C': 1},0.4935,0.6322
+Logistic Regression,balanced,{'C': 3},0.4919,0.6387
+Logistic Regression,balanced,{'C': 10},0.4681,0.6272
+Linear SVM,None,{'C': 0.03},0.2917,0.6148
+Linear SVM,None,{'C': 0.1},0.3973,0.6546
+Linear SVM,None,{'C': 0.3},0.4331,0.6581
+Linear SVM,balanced,{'C': 0.03},0.4746,0.6561
+Linear SVM,balanced,{'C': 0.1},0.4856,0.6587
+Linear SVM,balanced,{'C': 0.3},0.4812,0.6549
+LightGBM,None,{},0.4408,0.649
+LightGBM,balanced,{},0.4563,0.6316
