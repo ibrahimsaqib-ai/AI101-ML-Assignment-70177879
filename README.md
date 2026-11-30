@@ -15,7 +15,7 @@
 | B — numbers + text | **B1** Fraudulent Job Posting Detection | [B1_notebook.ipynb](B1_Fake_Job_Postings/B1_notebook.ipynb) | [70177879_B1_Report.pdf](B1_Fake_Job_Postings/report/70177879_B1_Report.pdf) |
 | C — sequence-to-sequence | **C1** English → Urdu Machine Translation | [C1_notebook.ipynb](C1_English_Urdu_Translation/C1_notebook.ipynb) | [70177879_C1_Report.pdf](C1_English_Urdu_Translation/report/70177879_C1_Report.pdf) |
 
-## Additional completed tasks
+## Bonus — all nine tasks completed
 | Task | Notebook | Report |
 |---|---|---|
 | A1 Breast Cancer Diagnosis | [A1_notebook.ipynb](A1_Breast_Cancer/A1_notebook.ipynb) | [70177879_A1_Report.pdf](A1_Breast_Cancer/report/70177879_A1_Report.pdf) |
@@ -23,8 +23,9 @@
 | B2 Wine Review Scores | [B2_notebook.ipynb](B2_Wine_Reviews/B2_notebook.ipynb) | [70177879_B2_Report.pdf](B2_Wine_Reviews/report/70177879_B2_Report.pdf) |
 | B3 Clothing Review Ratings | [B3_notebook.ipynb](B3_Clothing_Reviews/B3_notebook.ipynb) | [70177879_B3_Report.pdf](B3_Clothing_Reviews/report/70177879_B3_Report.pdf) |
 | C2 News Summarisation (XSum) | [C2_notebook.ipynb](C2_News_Summarisation/C2_notebook.ipynb) | [70177879_C2_Report.pdf](C2_News_Summarisation/report/70177879_C2_Report.pdf) |
+| C3 Image Captioning (Flickr8k) | [C3_notebook.ipynb](C3_Image_Captioning/C3_notebook.ipynb) | [70177879_C3_Report.pdf](C3_Image_Captioning/report/70177879_C3_Report.pdf) |
 
-Not yet submitted: C3 (Image Captioning).
+The three graded tasks are listed above; the six tasks in this table are submitted for the bonus.
 
 ## Repository layout
 Each task folder contains the executed notebook (`<Task>_notebook.ipynb`), `figures/` (all plots), `results/` (all result tables as CSV),
@@ -32,8 +33,8 @@ Each task folder contains the executed notebook (`<Task>_notebook.ipynb`), `figu
 
 ## How to run
 1. Open a task notebook in Google Colab (File → Upload notebook), or run locally after `pip install -r requirements.txt` (Python 3.11).
-2. Pool A and B tasks run on CPU. **C1 and C2 need a GPU**: Runtime → Change runtime type → T4 GPU (checkpoints are saved to Google Drive).
-3. Runtime → Run all. Datasets are downloaded automatically (UCI via `ucimlrepo`, Kaggle via `kagglehub`, OPUS-100 via Hugging Face `datasets`).
+2. Pool A and B tasks run on CPU. **C1, C2 and C3 need a GPU**: Colab → Runtime → Change runtime type → T4 GPU (checkpoints are saved to Google Drive). C3 was run on Kaggle Notebooks (GPU T4, Internet on), where the Drive step is skipped automatically.
+3. Runtime → Run all. Datasets are downloaded automatically (UCI via `ucimlrepo`, Kaggle via `kagglehub`, OPUS-100 and XSum via Hugging Face `datasets`).
 4. Random seed 42 is fixed in every notebook.
 
 Report sources compile with pdfLaTeX, except `C1_English_Urdu_Translation/report/source/C1_Report.tex`, which needs **XeLaTeX** (Urdu text; the Amiri font is included under the SIL Open Font License).
