@@ -1,0 +1,25 @@
+# datasets and large files (never commit)
+data/*
+!data/README.md
+*/data/*
+!*/data/README.md
+*.csv.zip
+*.zip
+*.pt
+*.pth
+*.h5
+*.keras
+*.pkl
+*.npy
+*.safetensors
+*.bin
+checkpoints/
+*/checkpoints/
+kaggle.json
+
+# environments and caches
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

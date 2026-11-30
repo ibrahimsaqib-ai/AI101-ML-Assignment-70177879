@@ -1,0 +1,23 @@
+# AI-101 ML Assignment — all tasks (Python 3.11)
+# Pool A
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+ucimlrepo>=0.0.7
+jupyter
+# Pool B
+kaggle>=1.6
+lightgbm>=4.0
+# Pool C
+torch>=2.2
+transformers>=4.40
+datasets>=2.19
+evaluate>=0.4
+sacrebleu>=2.4
+rouge-score>=0.1.2
+nltk>=3.8
+sentencepiece>=0.2
+arabic-reshaper>=3.0
+python-bidi>=0.4
