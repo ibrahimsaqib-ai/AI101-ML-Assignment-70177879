@@ -24,7 +24,7 @@
 | B1 Fake Job Postings | [B1_notebook.ipynb](B1_Fake_Job_Postings/B1_notebook.ipynb) | [70177879_B1_Report.pdf](B1_Fake_Job_Postings/report/70177879_B1_Report.pdf) |
 | B2 Wine Review Scores | [B2_notebook.ipynb](B2_Wine_Reviews/B2_notebook.ipynb) | [70177879_B2_Report.pdf](B2_Wine_Reviews/report/70177879_B2_Report.pdf) |
 | B3 Clothing Review Ratings | [B3_notebook.ipynb](B3_Clothing_Reviews/B3_notebook.ipynb) | [70177879_B3_Report.pdf](B3_Clothing_Reviews/report/70177879_B3_Report.pdf) |
-| C1 English→Urdu Translation | | |
+| C1 English→Urdu Translation | [C1_notebook.ipynb](C1_English_Urdu_Translation/C1_notebook.ipynb) | [70177879_C1_Report.pdf](C1_English_Urdu_Translation/report/70177879_C1_Report.pdf) |
 | C2 News Summarisation | | |
 | C3 Image Captioning | | |
 
